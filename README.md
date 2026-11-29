@@ -15,3 +15,5 @@
 使用 Node.js 22.23.4。`npm run records` 查看资料类别和数量，`npm run records -- authors` 查看一组原始内容，`npm test` 检查记录编号及引用。
 
 `npm run reports` 在本机 8081 端口提供回报资料。`GET /reports/E1` 读取一条 `receipts` 原始报文。`PORT` 可改监听端口。接口逐条提供原始事实，编号不存在时返回 404。
+
+学期末日不含在学期内。素材额外列出 `topics` 时，该题材的许可限定为原件引用（`original`）或可改编（`adapt`），仍同时受 `allowed` 限制。节的 `uses` 列出实际使用的方式，未列时为原件引用。`parent` 是原节，`actual_section` 是课堂实发版，`reported` 是收件日。`replace_proposed` 表示校方提出的替换，尚未得到发放确认。

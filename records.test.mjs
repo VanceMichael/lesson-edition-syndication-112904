@@ -12,7 +12,7 @@ test('来件各自有可复查的原始记录编号', () => {
   }
 });
 
-const references = [["adoption", "section", "sections"], ["lessons", "adoption", "adoption"], ["receipts", "lesson", "lessons"], ["receipts", "correction", "revisions"]];
+const references = [["adoption", "section", "sections"], ["lessons", "adoption", "adoption"], ["receipts", "lesson", "lessons"], ["receipts", "correction", "revisions"], ["adoption", "term", "terms"], ["sections", "parent", "sections"], ["lessons", "actual_section", "sections"], ["receipts", "proposed_section", "sections"]];
 for (const [source, field, target] of references) {
   test(`${source}.${field} 的标识在 ${target} 中有来源`, () => {
     const ids = new Set(all[target].map(row => row.id));
@@ -40,4 +40,14 @@ test('本地回报接口按外部原样交付报文', async () => {
     server.closeAllConnections();
     await closed;
   }
+});
+
+test('合成来件含可以交叉核对的原始事实', () => {
+  const lateClass = all.lessons.find(item => item.id === 'CLASS-1');
+  const paperReceipt = all.receipts.find(item => item.lesson === lateClass.id);
+  assert.ok(lateClass.reported > lateClass.distributed);
+  assert.ok(paperReceipt.copies < lateClass.copies);
+  const shared = all.materials.find(item => item.id === 'board-1');
+  assert.equal(new Set(Object.values(shared.topics)).size, 2);
+  assert.ok(all.materials.find(item => item.id === 'note-1').body);
 });

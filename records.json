@@ -26,7 +26,11 @@
         "school-f",
         "school-j"
       ],
-      "allow_derivative": true
+      "allow_derivative": true,
+      "topics": {
+        "PLAN-1": "adapt",
+        "PLAN-2": "original"
+      }
     },
     {
       "id": "board-2",
@@ -42,7 +46,8 @@
       "owner": "weng",
       "allowed": [
         "west",
-        "school-f"
+        "school-f",
+        "school-j"
       ],
       "allow_derivative": false
     },
@@ -52,7 +57,8 @@
       "allowed": [
         "school-f"
       ],
-      "allow_derivative": true
+      "allow_derivative": true,
+      "body": "校内讲义草稿：让学生先用纸条解释比较依据。"
     }
   ],
   "sections": [
@@ -97,7 +103,12 @@
       "ref": [
         "board-1",
         "note-1"
-      ]
+      ],
+      "uses": {
+        "board-1": "original",
+        "note-1": "adapt"
+      },
+      "parent": "S2"
     },
     {
       "id": "S5",
@@ -107,7 +118,8 @@
       "author": "lin",
       "ref": [
         "board-2"
-      ]
+      ],
+      "parent": "S1"
     }
   ],
   "adoption": [
@@ -147,7 +159,9 @@
       "assigned_lesson": "2026-11-27",
       "mode": "paper",
       "copies": 34,
-      "distributed": "2026-11-27"
+      "distributed": "2026-11-27",
+      "actual_section": "S4",
+      "reported": "2026-11-30"
     },
     {
       "id": "CLASS-2",
@@ -163,7 +177,9 @@
       "assigned_lesson": "2026-11-28",
       "mode": "digital",
       "copies": 25,
-      "distributed": "2026-11-28"
+      "distributed": "2026-11-28",
+      "actual_section": "S2",
+      "reported": "2026-11-30"
     },
     {
       "id": "CLASS-4",
@@ -219,8 +235,26 @@
       "id": "E3",
       "lesson": "CLASS-2",
       "correction": "ERR3",
-      "handling": "replace_confirmed",
-      "copies": 33
+      "handling": "replace_proposed",
+      "copies": 0,
+      "proposed_section": "S3"
+    }
+  ],
+  "terms": [
+    {
+      "id": "A",
+      "starts": "2026-09-01",
+      "ends": "2026-11-01"
+    },
+    {
+      "id": "B",
+      "starts": "2026-11-01",
+      "ends": "2027-01-01"
+    },
+    {
+      "id": "C",
+      "starts": "2027-01-01",
+      "ends": "2027-03-01"
     }
   ]
 }
