@@ -1,0 +1,226 @@
+{
+  "authors": [
+    {
+      "id": "lin",
+      "group": "alliance",
+      "role": "teacher"
+    },
+    {
+      "id": "weng",
+      "group": "west",
+      "role": "editor"
+    },
+    {
+      "id": "ye",
+      "group": "school-f",
+      "role": "teacher"
+    }
+  ],
+  "materials": [
+    {
+      "id": "board-1",
+      "owner": "lin",
+      "allowed": [
+        "alliance",
+        "west",
+        "school-f",
+        "school-j"
+      ],
+      "allow_derivative": true
+    },
+    {
+      "id": "board-2",
+      "owner": "lin",
+      "allowed": [
+        "west",
+        "school-f"
+      ],
+      "allow_derivative": true
+    },
+    {
+      "id": "audio-1",
+      "owner": "weng",
+      "allowed": [
+        "west",
+        "school-f"
+      ],
+      "allow_derivative": false
+    },
+    {
+      "id": "note-1",
+      "owner": "ye",
+      "allowed": [
+        "school-f"
+      ],
+      "allow_derivative": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "S1",
+      "code": "PLAN-1",
+      "version": 1,
+      "active": "A",
+      "author": "lin",
+      "ref": [
+        "board-1"
+      ]
+    },
+    {
+      "id": "S2",
+      "code": "PLAN-2",
+      "version": 1,
+      "active": "A",
+      "author": "lin",
+      "ref": [
+        "board-1",
+        "audio-1"
+      ]
+    },
+    {
+      "id": "S3",
+      "code": "PLAN-2",
+      "version": 2,
+      "active": "B",
+      "author": "weng",
+      "ref": [
+        "board-2",
+        "audio-1"
+      ]
+    },
+    {
+      "id": "S4",
+      "code": "PLAN-2",
+      "version": 3,
+      "active": "B",
+      "author": "ye",
+      "ref": [
+        "board-1",
+        "note-1"
+      ]
+    },
+    {
+      "id": "S5",
+      "code": "PLAN-1",
+      "version": 2,
+      "active": "C",
+      "author": "lin",
+      "ref": [
+        "board-2"
+      ]
+    }
+  ],
+  "adoption": [
+    {
+      "id": "AD1",
+      "school": "school-f",
+      "section": "S1",
+      "mode": "follow",
+      "term": "A"
+    },
+    {
+      "id": "AD2",
+      "school": "school-f",
+      "section": "S4",
+      "mode": "local",
+      "term": "B"
+    },
+    {
+      "id": "AD3",
+      "school": "school-j",
+      "section": "S2",
+      "mode": "follow",
+      "term": "B"
+    },
+    {
+      "id": "AD4",
+      "school": "school-f",
+      "section": "S5",
+      "mode": "follow",
+      "term": "C"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "CLASS-1",
+      "adoption": "AD2",
+      "assigned_lesson": "2026-11-27",
+      "mode": "paper",
+      "copies": 34,
+      "distributed": "2026-11-27"
+    },
+    {
+      "id": "CLASS-2",
+      "adoption": "AD2",
+      "assigned_lesson": "2026-12-02",
+      "mode": "digital",
+      "copies": 33,
+      "distributed": null
+    },
+    {
+      "id": "CLASS-3",
+      "adoption": "AD3",
+      "assigned_lesson": "2026-11-28",
+      "mode": "digital",
+      "copies": 25,
+      "distributed": "2026-11-28"
+    },
+    {
+      "id": "CLASS-4",
+      "adoption": "AD4",
+      "assigned_lesson": "2027-01-15",
+      "mode": "digital",
+      "copies": 20,
+      "distributed": null
+    }
+  ],
+  "revisions": [
+    {
+      "id": "ERR1",
+      "scope": [
+        "board-1"
+      ],
+      "kind": "correction",
+      "date": "2026-11-28"
+    },
+    {
+      "id": "ERR2",
+      "scope": [
+        "audio-1"
+      ],
+      "kind": "withdrawal",
+      "date": "2026-11-30"
+    },
+    {
+      "id": "ERR3",
+      "scope": [
+        "board-1"
+      ],
+      "kind": "withdrawal",
+      "date": "2026-12-01"
+    }
+  ],
+  "receipts": [
+    {
+      "id": "E1",
+      "lesson": "CLASS-1",
+      "correction": "ERR1",
+      "handling": "paper_insert",
+      "copies": 22
+    },
+    {
+      "id": "E2",
+      "lesson": "CLASS-3",
+      "correction": "ERR1",
+      "handling": "pending_replace",
+      "copies": 25
+    },
+    {
+      "id": "E3",
+      "lesson": "CLASS-2",
+      "correction": "ERR3",
+      "handling": "replace_confirmed",
+      "copies": 33
+    }
+  ]
+}
